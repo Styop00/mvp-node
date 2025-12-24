@@ -1,0 +1,85 @@
+<html lang='en'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <title>Coach License Renewal</title>
+  </head>
+  <body
+    style='margin-top: 24px; padding: 0; background-color: #f3f6f8; font-family: Arial, sans-serif'
+  >
+    <div
+      class='container'
+      style='text-align: center; max-width: 600px; width: 100%; margin: 0 auto; background-color: #ffffff; border-radius: 10px; overflow: hidden'
+      align='center'
+    >
+      <table
+        class='header'
+        style='max-width: 100%; width: 100%; margin: 0 auto; background-color: #111C43; text-align: center; height: 100px'
+        cellpadding='0'
+        cellspacing='0'
+      >
+        <tr>
+          <td>
+            <h1 style='color: #ffffff; font-size: 24px;'>Danmarks Basketball
+              Forbund</h1>
+          </td>
+        </tr>
+      </table>
+
+      <div class='content' style='padding: 20px;'>
+        <img
+          src='https://via.placeholder.com/150x50?text=License+Renewed'
+          alt='Coach License'
+          style='margin-bottom: 20px;'
+        />
+        <p
+          class='text-center'
+          style='text-align: center; color: #666666; font-size: 18px;'
+        >Dear {{name}},</p>
+
+        <p
+          class='text-center'
+          style='text-align: center; color: #666666; font-size: 16px;'
+        >
+          Congratulations on the renewal of your coaching license! Your current
+          official coaching level with DBBF is
+          {{coachlevel}}.
+        </p>
+
+        <p
+          class='text-center'
+          style='text-align: center; color: #666666; font-size: 16px;'
+        >
+          Here is a summary of your license types and their expiration dates:
+        </p>
+
+        <ul
+          style='list-style-type: none; padding-left: 0; color: #666666; font-size: 16px; text-align: center;'
+        >
+          <li><strong>Børnelicens</strong>
+            - valid until
+            {{start}}</li>
+          <li><strong>Talentlicens</strong>
+            - valid until
+            {{end}}</li>
+        </ul>
+
+        <p
+          class='text-center'
+          style='text-align: center; color: #666666; font-size: 16px;'
+        >
+          Your recent educational activity has been successfully added to your
+          coaching license profile. You can always check your profile on the
+          MVPapp.
+        </p>
+
+        <p class='text-center' style='text-align: center; color: #666666;'>
+          Best Regards,<br />The DBBF Team
+        </p>
+      </div>
+
+        {{> footer-coach}}
+     
+    </div>
+  </body>
+</html>

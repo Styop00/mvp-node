@@ -1,0 +1,18 @@
+export enum RolesEnum {
+  CLUB_MANAGER = 'Club Manager',
+  REF_RESPONSIBLE = 'Ref Responsible',
+  OFFICIALS_RESPONSIBLE = 'Officials Responsible',
+  OTHER_CLUB_ROLE = 'Other Club Role',
+  HEAD_COACH = 'Head Coach',
+  ASSISTANT_COACH = 'Assistant Coach',
+  TEAM_MANAGER = 'Team Manager',
+  PLAYER = 'Player',
+  VOLUNTEER = 'Volunteer',
+  REFEREE = 'Referee',
+  CLUB_CHAIRMAN = 'Club Chairman',
+  CLUB_FINANCE = 'Club Finance',
+  ASSOCIATION_ADMIN = 'Association Admin',
+  ASSOCIATION_REF_ADMIN = 'Association Ref Admin',
+  ASSOCIATION_COACH_ADMIN = 'Association Coach Admin',
+  SUPER_ADMIN = 'Super Admin',
+}

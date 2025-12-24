@@ -1,0 +1,85 @@
+image: node:19
+
+pipelines:
+  branches:
+    staging:
+      - step:
+          name: Build and Deploy to AWS EC2 staging
+          caches:
+            - node
+          script:
+            # Connect and run commands on EC2
+            - pipe: atlassian/ssh-run:0.1.4
+              variables:
+                SSH_USER: $STAGING_USER
+                SERVER: $STAGING_SERVER
+                COMMAND: 'cd apps/mvp-app-backend-node
+                && git pull origin staging
+                && rm -f .env
+                && touch .env
+                && echo "PORT=5000" >> .env
+                && echo "NOD_ENV=staging" >> .env
+                && echo "POSTGRES_HOST=$STAGING_PG_HOST" >> .env
+                && echo "POSTGRES_USER=$PG_USER" >> .env
+                && echo "POSTGRES_DB=$STAGING_PG_DB" >> .env
+                && echo "POSTGRES_PASSWORD=$PG_PASSWORD" >> .env
+                && echo "POSTGRES_PORT=5432" >> .env
+                && echo "JWT_SECRET_KEY=$JWT_SECRET_KEY_STAGING" >> .env
+                && echo "MAIL_HOST=smtp.mailtrap.io" >> .env
+                && echo "MAIL_USERNAME=$MAILTRAP_USERNAME" >> .env
+                && echo "MAIL_PASSWORD=$MAILTRAP_PASSWORD" >> .env
+                && echo "MAIL_FROM_ADDRESS=noreply@example.com" >> .env
+                && echo "FRONTEND_URL=https://ver5-staging.mvpapp.dk" >> .env
+                && echo "MYSQL_DB_HOST=$MYSQL_HOST" >> .env
+                && echo "MYSQL_DB_PORT=3306" >> .env
+                && echo "MYSQL_DB_USERNAME=$MYSQL_USER" >> .env
+                && echo "MYSQL_DB_PASSWORD=$MYSQL_PASSWORD" >> .env
+                && echo "MYSQL_DB_NAME=$MYSQL_DB" >> .env
+                && echo "REDIS_HOST=redis" >> .env
+                && echo "REDIS_PORT=6379" >> .env
+                && sudo docker compose down
+                && sudo docker system prune -f
+                && sudo docker compose --profile staging up -d --build'
+                MODE: 'command'
+    main:
+      - step:
+          name: Build and Deploy to AWS EC2 production
+          caches:
+            - node
+          script:
+            # Connect and run commands on EC2
+            - pipe: atlassian/ssh-run:0.1.4
+              variables:
+                SSH_USER: $PROD_USER
+                SERVER: $PROD_SERVER
+                COMMAND: 'cd apps/mvp-app-backend-node
+                && git pull origin main
+                && rm -f .env
+                && touch .env
+                && echo "PORT=5000" >> .env
+                && echo "NOD_ENV=prod" >> .env
+                && echo "POSTGRES_HOST=$PROD_PG_HOST" >> .env
+                && echo "POSTGRES_USER=$PG_USER" >> .env
+                && echo "POSTGRES_DB=$PROD_PG_DB" >> .env
+                && echo "POSTGRES_PASSWORD=$PG_PASSWORD" >> .env
+                && echo "POSTGRES_PORT=5432" >> .env
+                && echo "JWT_SECRET_KEY=$JWT_SECRET_KEY_PROD" >> .env
+                && echo "MAIL_HOST=smtp.mailtrap.io" >> .env
+                && echo "MAIL_USERNAME=$MAILTRAP_USERNAME" >> .env
+                && echo "MAIL_PASSWORD=$MAILTRAP_PASSWORD" >> .env
+                && echo "MAIL_FROM_ADDRESS=noreply@example.com" >> .env
+                && echo "FRONTEND_URL=https://ver5.mvpapp.dk" >> .env
+                && echo "MYSQL_DB_HOST=$MYSQL_HOST" >> .env
+                && echo "MYSQL_DB_PORT=3306" >> .env
+                && echo "MYSQL_DB_USERNAME=$MYSQL_USER" >> .env
+                && echo "MYSQL_DB_PASSWORD=$MYSQL_PASSWORD" >> .env
+                && echo "MYSQL_DB_NAME=$MYSQL_DB" >> .env
+                && echo "REDIS_HOST=redis" >> .env
+                && echo "REDIS_PORT=6379" >> .env
+                && sudo docker compose down
+                && sudo docker system prune -f
+                && sudo docker compose --profile prod up -d --build'
+                MODE: 'command'
+definitions:
+  caches:
+    node: ~/.npm
